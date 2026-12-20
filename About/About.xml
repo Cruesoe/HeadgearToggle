@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Headgear Toggle</name>
+  <author>Cruesoe</author>
+  <packageId>cruesoe.headgeartoggle</packageId>
+  <modVersion IgnoreIfNoMatchingField="True">261220</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>cruesoe.vanillauiplus</li>
+  </loadAfter>
+  <description>Hide a colonist's headgear without taking it off, one colonist at a time.
+
+- Tick "Hide headgear" at the top of a colonist's Gear tab.
+- The headgear disappears on the map, in the colonist bar and in portraits, and the colonist's hair shows again.
+- It is still worn: armor, insulation and stats are unchanged.
+- The styling station's own "Show headgear" preview still works.
+- Each colonist keeps the setting in the save.
+
+Works with the base game's Gear tab and with Vanilla UI+, in both its doll and list views. Safe to add to an existing save.</description>
+</ModMetaData>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HeadgearToggle_HideHeadgear>Hide headgear</HeadgearToggle_HideHeadgear>
+  <HeadgearToggle_HideHeadgearTip>Don't draw this colonist's headgear on the map or in portraits. It is still worn and still protects them.</HeadgearToggle_HideHeadgearTip>
+</LanguageData>
