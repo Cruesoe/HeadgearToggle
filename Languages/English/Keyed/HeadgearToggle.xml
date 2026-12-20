@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HeadgearToggle_HideHeadgear>Hide headgear</HeadgearToggle_HideHeadgear>
-  <HeadgearToggle_HideHeadgearTip>Don't draw this colonist's headgear on the map or in portraits. It is still worn and still protects them.</HeadgearToggle_HideHeadgearTip>
+  <HeadgearToggle_Button>Headgear: {0}</HeadgearToggle_Button>
+  <HeadgearToggle_Shown>Shown</HeadgearToggle_Shown>
+  <HeadgearToggle_ShownTip>Headgear is drawn as usual and hides the hair under it.</HeadgearToggle_ShownTip>
+  <HeadgearToggle_ShownWithHair>Shown with hair</HeadgearToggle_ShownWithHair>
+  <HeadgearToggle_ShownWithHairTip>Headgear is drawn over the hair, so the hair shows under it. Full helmets and masks also show the beard and eyes.</HeadgearToggle_ShownWithHairTip>
+  <HeadgearToggle_Hidden>Hidden</HeadgearToggle_Hidden>
+  <HeadgearToggle_HiddenTip>Headgear isn't drawn on the map or in portraits, so the hair shows.</HeadgearToggle_HiddenTip>
+  <HeadgearToggle_StillWornTip>Whatever is shown, the headgear is still worn: armor, insulation and stats are unchanged.</HeadgearToggle_StillWornTip>
+  <HeadgearToggle_ClickTip>Click to change.</HeadgearToggle_ClickTip>
+  <HeadgearToggle_DefaultMode>Colonists who haven't been given their own setting:</HeadgearToggle_DefaultMode>
+  <HeadgearToggle_DefaultModeTip>How headgear is drawn on colonists until you pick a setting for them on their Gear tab.</HeadgearToggle_DefaultModeTip>
 </LanguageData>

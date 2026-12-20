@@ -14,20 +14,13 @@ public static class Patch_ITab_Pawn_Gear_FillTab
 
     public static void Postfix(ITab_Pawn_Gear __instance)
     {
-        if (__instance.GetType() != typeof(ITab_Pawn_Gear) || Find.Selector.SingleSelectedThing is not Pawn pawn || !HiddenHeadgear.CanToggle(pawn))
+        if (HeadgearUi.TakeDrawnInDoll() || __instance.GetType() != typeof(ITab_Pawn_Gear)
+            || Find.Selector.SingleSelectedThing is not Pawn pawn || !HiddenHeadgear.CanToggle(pawn))
         {
             return;
         }
 
         Text.Font = GameFont.Small;
-        Rect rect = new Rect(Left, Top, Keyed.CheckboxWidth, Text.LineHeight);
-        bool hidden = HiddenHeadgear.IsHidden(pawn);
-        bool wanted = hidden;
-        Widgets.CheckboxLabeled(rect, Keyed.HideHeadgear, ref wanted);
-        TooltipHandler.TipRegion(rect, Keyed.HideHeadgearTip);
-        if (wanted != hidden)
-        {
-            HiddenHeadgear.SetHidden(pawn, wanted);
-        }
+        HeadgearUi.TabButton(new Rect(Left, Top, Keyed.ButtonWidth, Text.LineHeight), pawn);
     }
 }

@@ -19,13 +19,18 @@
     <li>brrainz.harmony</li>
     <li>cruesoe.vanillauiplus</li>
   </loadAfter>
-  <description>Hide a colonist's headgear without taking it off, one colonist at a time.
+  <incompatibleWith>
+    <li>RaccoonCuddler.ShowHair</li>
+  </incompatibleWith>
+  <description>Choose how each colonist's headgear is drawn, without taking it off.
 
-- Tick "Hide headgear" at the top of a colonist's Gear tab.
-- The headgear disappears on the map, in the colonist bar and in portraits, and the colonist's hair shows again.
-- It is still worn: armor, insulation and stats are unchanged.
-- The styling station's own "Show headgear" preview still works.
+- Shown: as in the base game.
+- Shown with hair: the hair shows under the headgear, and under full helmets and masks the beard and eyes too.
+- Hidden: the headgear isn't drawn and the hair shows.
+- Pick it with the "Headgear" button at the top of a colonist's Gear tab, or in Vanilla UI+'s paper doll with the button on the portrait or the worn headgear's menu.
+- It applies on the map, in the colonist bar and in portraits. The headgear is still worn: armor, insulation and stats are unchanged.
+- The mod settings choose what colonists start with until they get their own setting.
 - Each colonist keeps the setting in the save.
 
-Works with the base game's Gear tab and with Vanilla UI+, in both its doll and list views. Safe to add to an existing save.</description>
+Not compatible with Show Hair Under Stuff. Safe to add to an existing save.</description>
 </ModMetaData>

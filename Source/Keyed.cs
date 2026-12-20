@@ -1,41 +1,59 @@
+using System.Collections.Generic;
+using UnityEngine;
 using Verse;
 
 namespace HeadgearToggle;
 
-// Translated once per language, with the checkbox width measured in GameFont.Small.
+// Translated once per language; widths are measured in GameFont.Small.
 public static class Keyed
 {
-    private const float CheckboxGap = 10f;
+    private const float ButtonPadding = 20f;
+
+    public static readonly HeadgearMode[] Modes = { HeadgearMode.Shown, HeadgearMode.ShownWithHair, HeadgearMode.Hidden };
+
+    private static readonly string[] ModeKeys = { "HeadgearToggle_Shown", "HeadgearToggle_ShownWithHair", "HeadgearToggle_Hidden" };
+    private static readonly Dictionary<string, string> Cache = new Dictionary<string, string>();
+    private static readonly string[] ButtonLabels = new string[Modes.Length];
+    private static readonly string[] Tips = new string[Modes.Length];
 
     private static LoadedLanguage? language;
-    private static string hideHeadgear = string.Empty;
-    private static string hideHeadgearTip = string.Empty;
-    private static float checkboxWidth;
+    private static float buttonWidth;
 
-    public static string HideHeadgear
+    public static string Get(string key)
     {
-        get
+        EnsureLanguage();
+        if (!Cache.TryGetValue(key, out string? text))
         {
-            EnsureLanguage();
-            return hideHeadgear;
+            text = key.Translate();
+            Cache[key] = text;
         }
+
+        return text;
     }
 
-    public static string HideHeadgearTip
+    public static string ModeLabel(HeadgearMode mode) => Get(ModeKeys[(int)mode]);
+
+    public static string ModeTip(HeadgearMode mode) => Get(ModeKeys[(int)mode] + "Tip");
+
+    public static string ButtonLabel(HeadgearMode mode)
     {
-        get
-        {
-            EnsureLanguage();
-            return hideHeadgearTip;
-        }
+        EnsureLanguage();
+        return ButtonLabels[(int)mode];
     }
 
-    public static float CheckboxWidth
+    // The mode, what it does, that the headgear is still worn, and how to change it.
+    public static string Tip(HeadgearMode mode)
+    {
+        EnsureLanguage();
+        return Tips[(int)mode];
+    }
+
+    public static float ButtonWidth
     {
         get
         {
             EnsureLanguage();
-            return checkboxWidth;
+            return buttonWidth;
         }
     }
 
@@ -47,11 +65,19 @@ public static class Keyed
         }
 
         language = LanguageDatabase.activeLanguage;
-        hideHeadgear = "HeadgearToggle_HideHeadgear".Translate();
-        hideHeadgearTip = "HeadgearToggle_HideHeadgearTip".Translate();
+        Cache.Clear();
         GameFont font = Text.Font;
         Text.Font = GameFont.Small;
-        checkboxWidth = Text.CalcSize(hideHeadgear).x + CheckboxGap + Widgets.CheckboxSize;
+        buttonWidth = 0f;
+        foreach (HeadgearMode mode in Modes)
+        {
+            int i = (int)mode;
+            ButtonLabels[i] = "HeadgearToggle_Button".Translate(Get(ModeKeys[i]));
+            Tips[i] = ButtonLabels[i] + "\n\n" + Get(ModeKeys[i] + "Tip") + "\n\n" + Get("HeadgearToggle_StillWornTip") + "\n\n"
+                + Get("HeadgearToggle_ClickTip").Colorize(ColoredText.SubtleGrayColor);
+            buttonWidth = Mathf.Max(buttonWidth, Text.CalcSize(ButtonLabels[i]).x + ButtonPadding);
+        }
+
         Text.Font = font;
     }
 }

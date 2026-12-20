@@ -9,7 +9,7 @@ public static class Patch_PawnRenderTree_ParallelPreDraw
 {
     public static void Prefix(ref PawnDrawParms parms)
     {
-        if (parms.pawn != null && !parms.flags.FlagSet(PawnRenderFlags.StylingStation) && HiddenHeadgear.IsHidden(parms.pawn))
+        if (parms.pawn != null && !parms.flags.FlagSet(PawnRenderFlags.StylingStation) && HiddenHeadgear.ModeOf(parms.pawn) == HeadgearMode.Hidden)
         {
             parms.flags &= ~PawnRenderFlags.Headgear;
         }

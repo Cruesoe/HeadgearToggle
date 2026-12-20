@@ -1,10 +1,12 @@
-[b]Hide a colonist's headgear without taking it off, one colonist at a time.[/b]
+[b]Choose how each colonist's headgear is drawn, without taking it off.[/b]
 
 [h2]Features[/h2]
 [list]
-[*]Each colonist's Gear tab has a "Hide headgear" checkbox at the top left.
-[*]Hidden headgear isn't drawn on the map, in the colonist bar or in portraits, and the colonist's hair shows again.
+[*]Three settings per colonist: [b]Shown[/b] (as in the base game), [b]Shown with hair[/b] (the hair shows under the headgear, and under full helmets and masks the beard and eyes too) and [b]Hidden[/b] (the headgear isn't drawn and the hair shows).
+[*]Pick the setting with the "Headgear" button at the top left of each colonist's Gear tab.
+[*]The setting applies on the map, in the colonist bar and in portraits.
 [*]The headgear is still worn, so armor, insulation and stats don't change.
+[*]The mod settings choose what colonists start with until you give them their own setting.
 [*]The styling station's own "Show headgear" preview works as before.
 [*]Each colonist's choice is kept in the save.
 [/list]
@@ -12,7 +14,8 @@
 [h2]Compatibility[/h2]
 [list]
 [*]Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url].
-[*]Works with the base game's Gear tab and with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3793535492]Vanilla UI+[/url], in both its paper doll and list views.
+[*]Works with the base game's Gear tab and with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3793535492]Vanilla UI+[/url]. In its paper doll the setting is a button on the portrait and in the worn headgear's menu, with a badge on the headgear.
+[*]Not compatible with Show Hair Under Stuff, which shows hair under every pawn's headgear: this mod does the same per colonist.
 [*]Other mods that replace the Gear tab can get support on request.
 [*]Safe to add to an existing save.
 [/list]
