@@ -1,0 +1,21 @@
+[b]Hide a colonist's headgear without taking it off, one colonist at a time.[/b]
+
+[h2]Features[/h2]
+[list]
+[*]Each colonist's Gear tab has a "Hide headgear" checkbox at the top left.
+[*]Hidden headgear isn't drawn on the map, in the colonist bar or in portraits, and the colonist's hair shows again.
+[*]The headgear is still worn, so armor, insulation and stats don't change.
+[*]The styling station's own "Show headgear" preview works as before.
+[*]Each colonist's choice is kept in the save.
+[/list]
+
+[h2]Compatibility[/h2]
+[list]
+[*]Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url].
+[*]Works with the base game's Gear tab and with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3793535492]Vanilla UI+[/url], in both its paper doll and list views.
+[*]Other mods that replace the Gear tab can get support on request.
+[*]Safe to add to an existing save.
+[/list]
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
