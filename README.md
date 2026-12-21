@@ -3,7 +3,7 @@
 A RimWorld mod that chooses how each colonist's headgear is drawn, without taking it off.
 
 - Three settings per colonist: **Shown** (as in the base game), **Shown with hair** (the hair shows under the headgear, and under full helmets the beard and eyes too) and **Hidden** (the headgear isn't drawn and the hair shows).
-- A "Headgear" button at the top of each colonist's Gear tab picks the setting. In Vanilla UI+'s paper doll it is a button on the portrait instead, and the worn headgear's menu offers the same choices.
+- A "Headgear" button at the top of each colonist's Gear tab, Combat Extended's included, picks the setting. In Vanilla UI+'s paper doll it is a button on the portrait instead, and the worn headgear's menu offers the same choices.
 - The setting applies on the map, in the colonist bar and in portraits. The headgear is still worn, so armor and insulation are unchanged.
 - The mod settings choose what colonists start with until they get their own setting.
 

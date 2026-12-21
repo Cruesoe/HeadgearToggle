@@ -15,7 +15,8 @@
 [list]
 [*]Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url].
 [*]Works with the base game's Gear tab and with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3793535492]Vanilla UI+[/url]. In its paper doll the setting is a button on the portrait and in the worn headgear's menu, with a badge on the headgear.
-[*]Not compatible with Show Hair Under Stuff, which shows hair under every pawn's headgear: this mod does the same per colonist.
+[*]Works with Combat Extended's Gear tab, where the button is at the top right.
+[*]Not compatible with Show Hair Under Stuff or Hat Hair Control, which also change how hair and headgear are drawn.
 [*]Other mods that replace the Gear tab can get support on request.
 [*]Safe to add to an existing save.
 [/list]

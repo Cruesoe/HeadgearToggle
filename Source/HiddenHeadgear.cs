@@ -19,6 +19,8 @@ public class HiddenHeadgear : GameComponent
         Current = this;
     }
 
+    public static void Forget() => Current = null;
+
     public static bool CanToggle(Pawn pawn) => pawn.RaceProps.Humanlike && !pawn.Dead && pawn.Faction == Faction.OfPlayer;
 
     // Read while pawns draw, so it allocates nothing.
@@ -94,10 +96,11 @@ public class HiddenHeadgear : GameComponent
     {
         if (Scribe.mode == LoadSaveMode.Saving)
         {
-            pawns.RemoveWhere(pawn => pawn.Discarded || pawn.Destroyed);
+            // Dead pawns count as destroyed; one with a corpse can be resurrected.
+            pawns.RemoveWhere(pawn => pawn.Discarded || pawn.Destroyed && pawn.Corpse == null);
         }
 
-        Scribe_Collections.Look(ref pawns, label, LookMode.Reference);
+        Scribe_Collections.Look(ref pawns, true, label, LookMode.Reference);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             pawns ??= new HashSet<Pawn>();

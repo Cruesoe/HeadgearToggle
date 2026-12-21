@@ -41,7 +41,6 @@ public static class Keyed
         return ButtonLabels[(int)mode];
     }
 
-    // The mode, what it does, that the headgear is still worn, and how to change it.
     public static string Tip(HeadgearMode mode)
     {
         EnsureLanguage();

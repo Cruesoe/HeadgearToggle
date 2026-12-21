@@ -84,7 +84,6 @@ public static class HeadgearUi
         return System.Array.Empty<FloatMenuOption>();
     }
 
-    // Called every frame for every item the doll draws.
     public static Texture2D? ItemBadge(Pawn pawn, Thing thing)
     {
         return thing is Apparel apparel && IsWornHeadgear(pawn, apparel) ? Badge(pawn, HiddenHeadgear.ModeOf(pawn)) : null;
@@ -137,7 +136,7 @@ public static class HeadgearUi
 
         for (int i = 0; i < worn.Count; i++)
         {
-            if (HairCover.IsHeadgear(worn[i]))
+            if (HeadgearRules.IsHeadgear(worn[i]))
             {
                 return worn[i];
             }
@@ -148,6 +147,6 @@ public static class HeadgearUi
 
     private static bool IsWornHeadgear(Pawn pawn, Apparel apparel)
     {
-        return HairCover.IsHeadgear(apparel) && pawn.apparel != null && pawn.apparel.WornApparel.Contains(apparel);
+        return HeadgearRules.IsHeadgear(apparel) && pawn.apparel != null && pawn.apparel.WornApparel.Contains(apparel);
     }
 }
