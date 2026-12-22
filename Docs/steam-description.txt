@@ -1,5 +1,7 @@
 [b]Choose how each colonist's headgear is drawn, without taking it off.[/b]
 
+I made this at my wife's request, during our [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856237939]Our Little Colony[/url] playthrough.
+
 [h2]Features[/h2]
 [list]
 [*]Three settings per colonist: [b]Shown[/b] (as in the base game), [b]Shown with hair[/b] (the hair shows under the headgear, and under full helmets and masks the beard and eyes too) and [b]Hidden[/b] (the headgear isn't drawn and the hair shows).
@@ -13,10 +15,9 @@
 
 [h2]Compatibility[/h2]
 [list]
-[*]Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url].
 [*]Works with the base game's Gear tab and with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3793535492]Vanilla UI+[/url]. In its paper doll the setting is a button on the portrait and in the worn headgear's menu, with a badge on the headgear.
-[*]Works with Combat Extended's Gear tab, where the button is at the top right.
-[*]Not compatible with Show Hair Under Stuff or Hat Hair Control, which also change how hair and headgear are drawn.
+[*]Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url]'s Gear tab, where the button is at the top right.
+[*]Not compatible with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3255379190]Show Hair Under Stuff[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3760821540]Hat Hair Control[/url], which also change how hair and headgear are drawn.
 [*]Other mods that replace the Gear tab can get support on request.
 [*]Safe to add to an existing save.
 [/list]
