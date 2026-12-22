@@ -3,7 +3,7 @@
   <name>Headgear Toggle</name>
   <author>Cruesoe</author>
   <packageId>cruesoe.headgeartoggle</packageId>
-  <modVersion IgnoreIfNoMatchingField="True">261220</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">261222</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
