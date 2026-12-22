@@ -1,6 +1,6 @@
 [b]Choose how each colonist's headgear is drawn, without taking it off.[/b]
 
-I made this at my wife's request, during our [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856237939]Our Little Colony[/url] playthrough.
+I made this at my wife's request, during our [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856237939]Our Little Colony[/url] playthrough. She wanted to choose for each colonist, not have one setting for everyone.
 
 [h2]Features[/h2]
 [list]
