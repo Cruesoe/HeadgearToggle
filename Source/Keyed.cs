@@ -9,12 +9,13 @@ public static class Keyed
 {
     private const float ButtonPadding = 20f;
 
-    public static readonly HeadgearMode[] Modes = { HeadgearMode.Shown, HeadgearMode.ShownWithHair, HeadgearMode.Hidden };
+    public static readonly HeadgearMode[] Modes = { HeadgearMode.Shown, HeadgearMode.ShownWithHair, HeadgearMode.Hidden, HeadgearMode.HiddenUnlessDrafted };
 
-    private static readonly string[] ModeKeys = { "HeadgearToggle_Shown", "HeadgearToggle_ShownWithHair", "HeadgearToggle_Hidden" };
+    private static readonly string[] ModeKeys = { "HeadgearToggle_Shown", "HeadgearToggle_ShownWithHair", "HeadgearToggle_Hidden", "HeadgearToggle_HiddenUnlessDrafted" };
     private static readonly Dictionary<string, string> Cache = new Dictionary<string, string>();
     private static readonly string[] ButtonLabels = new string[Modes.Length];
     private static readonly string[] Tips = new string[Modes.Length];
+    private static readonly string[] TipBodies = new string[Modes.Length];
 
     private static LoadedLanguage? language;
     private static float buttonWidth;
@@ -47,6 +48,13 @@ public static class Keyed
         return Tips[(int)mode];
     }
 
+    // The tip without its first line, for tips that show the button label as a title.
+    public static string TipBody(HeadgearMode mode)
+    {
+        EnsureLanguage();
+        return TipBodies[(int)mode];
+    }
+
     public static float ButtonWidth
     {
         get
@@ -72,8 +80,9 @@ public static class Keyed
         {
             int i = (int)mode;
             ButtonLabels[i] = "HeadgearToggle_Button".Translate(Get(ModeKeys[i]));
-            Tips[i] = ButtonLabels[i] + "\n\n" + Get(ModeKeys[i] + "Tip") + "\n\n" + Get("HeadgearToggle_StillWornTip") + "\n\n"
+            TipBodies[i] = Get(ModeKeys[i] + "Tip") + "\n\n" + Get("HeadgearToggle_StillWornTip") + "\n\n"
                 + Get("HeadgearToggle_ClickTip").Colorize(ColoredText.SubtleGrayColor);
+            Tips[i] = ButtonLabels[i] + "\n\n" + TipBodies[i];
             buttonWidth = Mathf.Max(buttonWidth, Text.CalcSize(ButtonLabels[i]).x + ButtonPadding);
         }
 

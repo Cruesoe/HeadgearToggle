@@ -32,7 +32,7 @@ public static class Patch_ITab_Pawn_Gear_FillTab
     {
         Type type = __instance.GetType();
         bool combatExtended = type == CombatExtendedTab;
-        if (HeadgearUi.TakeDrawnInDoll() || !combatExtended && type != typeof(ITab_Pawn_Gear)
+        if (HeadgearUi.TakeDrawnElsewhere() || !combatExtended && type != typeof(ITab_Pawn_Gear)
             || Find.Selector.SingleSelectedThing is not Pawn pawn || !HiddenHeadgear.CanToggle(pawn))
         {
             return;

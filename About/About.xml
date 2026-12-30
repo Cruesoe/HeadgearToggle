@@ -19,6 +19,8 @@
     <li>brrainz.harmony</li>
     <li>cruesoe.vanillauiplus</li>
     <li>CETeam.CombatExtended</li>
+    <li>LazyFridayStudio.UIRethemed.Core</li>
+    <li>LazyFridayStudio.UIRethemed.InspectorTabs</li>
   </loadAfter>
   <incompatibleWith>
     <li>RaccoonCuddler.ShowHair</li>
@@ -29,7 +31,8 @@
 - Shown: as in the base game.
 - Shown with hair: the hair shows under the headgear, and under full helmets and masks the beard and eyes too.
 - Hidden: the headgear isn't drawn and the hair shows.
-- Pick it with the "Headgear" button at the top of a colonist's Gear tab, or in Vanilla UI+'s paper doll with the button on the portrait or the worn headgear's menu.
+- Hidden unless drafted: the headgear shows only while the colonist is drafted.
+- Pick it with the "Headgear" button at the top of a colonist's Gear tab, in Vanilla UI+'s paper doll with the button on the portrait or the worn headgear's menu, or with the icon beside the settings gear in UI Rethemed - Inspector Tabs.
 - It applies on the map, in the colonist bar and in portraits. The headgear is still worn: armor, insulation and stats are unchanged.
 - The mod settings choose what colonists start with until they get their own setting.
 - Each colonist keeps the setting in the save.

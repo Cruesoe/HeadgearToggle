@@ -7,6 +7,8 @@
   <HeadgearToggle_ShownWithHairTip>Headgear is drawn over the hair, so the hair shows under it. Full helmets and masks also show the beard and eyes.</HeadgearToggle_ShownWithHairTip>
   <HeadgearToggle_Hidden>Hidden</HeadgearToggle_Hidden>
   <HeadgearToggle_HiddenTip>Headgear isn't drawn on the map or in portraits, so the hair shows.</HeadgearToggle_HiddenTip>
+  <HeadgearToggle_HiddenUnlessDrafted>Hidden unless drafted</HeadgearToggle_HiddenUnlessDrafted>
+  <HeadgearToggle_HiddenUnlessDraftedTip>Headgear is drawn as usual while the colonist is drafted and hidden the rest of the time.</HeadgearToggle_HiddenUnlessDraftedTip>
   <HeadgearToggle_StillWornTip>Whatever is shown, the headgear is still worn: armor, insulation and stats are unchanged.</HeadgearToggle_StillWornTip>
   <HeadgearToggle_ClickTip>Click to change.</HeadgearToggle_ClickTip>
   <HeadgearToggle_DefaultMode>Colonists who haven't been given their own setting:</HeadgearToggle_DefaultMode>

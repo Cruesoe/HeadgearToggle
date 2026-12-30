@@ -16,13 +16,15 @@ public static class HeadgearUi
     // Session lifetime: hair styles are defs.
     private static readonly Dictionary<HairDef, Texture2D> HairIcons = new Dictionary<HairDef, Texture2D>();
 
-    // Set when Vanilla UI+'s doll drew the portrait button, so the Gear tab's own button is left out of that event.
-    private static bool drawnInDoll;
+    // Set when Vanilla UI+'s doll or UI Rethemed's title bar drew the button, so the Gear tab's own button is left out of that event.
+    private static bool drawnElsewhere;
 
-    public static bool TakeDrawnInDoll()
+    public static void MarkDrawnElsewhere() => drawnElsewhere = true;
+
+    public static bool TakeDrawnElsewhere()
     {
-        bool drawn = drawnInDoll;
-        drawnInDoll = false;
+        bool drawn = drawnElsewhere;
+        drawnElsewhere = false;
         return drawn;
     }
 
@@ -38,13 +40,14 @@ public static class HeadgearUi
 
     public static void PortraitButton(Pawn pawn, Rect rect)
     {
-        drawnInDoll = true;
+        MarkDrawnElsewhere();
         if (!HiddenHeadgear.CanToggle(pawn))
         {
             return;
         }
 
         HeadgearMode mode = HiddenHeadgear.ModeOf(pawn);
+        HeadgearMode drawn = HiddenHeadgear.DrawnModeOf(pawn);
         Widgets.DrawBoxSolid(rect, ButtonFill);
         GUI.color = ButtonBorder;
         Widgets.DrawBox(rect);
@@ -53,14 +56,14 @@ public static class HeadgearUi
         Apparel? hat = WornHeadgear(pawn);
         if (hat != null)
         {
-            Widgets.ThingIcon(icon, hat, mode == HeadgearMode.Hidden ? 0.35f : 1f);
+            Widgets.ThingIcon(icon, hat, drawn == HeadgearMode.Hidden ? 0.35f : 1f);
         }
         else if (HairIcon(pawn) is { } hair)
         {
             GUI.DrawTexture(icon, hair);
         }
 
-        if (Badge(pawn, mode) is { } badge)
+        if (Badge(pawn, drawn) is { } badge)
         {
             GUI.DrawTexture(new Rect(rect.xMax - BadgeSize - 1f, rect.yMax - BadgeSize - 1f, BadgeSize, BadgeSize), badge);
         }
@@ -86,7 +89,7 @@ public static class HeadgearUi
 
     public static Texture2D? ItemBadge(Pawn pawn, Thing thing)
     {
-        return thing is Apparel apparel && IsWornHeadgear(pawn, apparel) ? Badge(pawn, HiddenHeadgear.ModeOf(pawn)) : null;
+        return thing is Apparel apparel && IsWornHeadgear(pawn, apparel) ? Badge(pawn, HiddenHeadgear.DrawnModeOf(pawn)) : null;
     }
 
     private static void OpenMenu(Pawn pawn) => Find.WindowStack.Add(new FloatMenu(Options(pawn)));

@@ -21,7 +21,7 @@ public static class Patch_PawnRenderTree_AdjustParms
             return;
         }
 
-        HeadgearMode mode = HiddenHeadgear.ModeOf(pawn);
+        HeadgearMode mode = HiddenHeadgear.DrawnModeOf(pawn);
         if (mode == HeadgearMode.Shown || mode == HeadgearMode.Hidden && parms.flags.FlagSet(PawnRenderFlags.StylingStation))
         {
             return;

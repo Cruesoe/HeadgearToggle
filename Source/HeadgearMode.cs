@@ -4,5 +4,6 @@ public enum HeadgearMode
 {
     Shown,
     ShownWithHair,
-    Hidden
+    Hidden,
+    HiddenUnlessDrafted
 }

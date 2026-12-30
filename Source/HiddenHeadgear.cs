@@ -13,6 +13,7 @@ public class HiddenHeadgear : GameComponent
     private HashSet<Pawn> hidden = new HashSet<Pawn>();
     private HashSet<Pawn> withHair = new HashSet<Pawn>();
     private HashSet<Pawn> shown = new HashSet<Pawn>();
+    private HashSet<Pawn> hiddenUnlessDrafted = new HashSet<Pawn>();
 
     public HiddenHeadgear(Game game)
     {
@@ -42,7 +43,24 @@ public class HiddenHeadgear : GameComponent
             return HeadgearMode.ShownWithHair;
         }
 
+        if (current.hiddenUnlessDrafted.Contains(pawn))
+        {
+            return HeadgearMode.HiddenUnlessDrafted;
+        }
+
         return current.shown.Contains(pawn) ? HeadgearMode.Shown : HeadgearToggleMod.Settings.defaultMode;
+    }
+
+    // How the headgear is drawn right now: never HiddenUnlessDrafted.
+    public static HeadgearMode DrawnModeOf(Pawn pawn)
+    {
+        HeadgearMode mode = ModeOf(pawn);
+        if (mode != HeadgearMode.HiddenUnlessDrafted)
+        {
+            return mode;
+        }
+
+        return pawn.Drafted ? HeadgearMode.Shown : HeadgearMode.Hidden;
     }
 
     public static void SetMode(Pawn pawn, HeadgearMode mode)
@@ -56,6 +74,7 @@ public class HiddenHeadgear : GameComponent
         current.hidden.Remove(pawn);
         current.withHair.Remove(pawn);
         current.shown.Remove(pawn);
+        current.hiddenUnlessDrafted.Remove(pawn);
         current.SetFor(mode).Add(pawn);
         pawn.Drawer.renderer.SetAllGraphicsDirty();
     }
@@ -76,12 +95,13 @@ public class HiddenHeadgear : GameComponent
         }
     }
 
-    private bool HasOwnMode(Pawn pawn) => hidden.Contains(pawn) || withHair.Contains(pawn) || shown.Contains(pawn);
+    private bool HasOwnMode(Pawn pawn) => hidden.Contains(pawn) || withHair.Contains(pawn) || shown.Contains(pawn) || hiddenUnlessDrafted.Contains(pawn);
 
     private HashSet<Pawn> SetFor(HeadgearMode mode) => mode switch
     {
         HeadgearMode.Hidden => hidden,
         HeadgearMode.ShownWithHair => withHair,
+        HeadgearMode.HiddenUnlessDrafted => hiddenUnlessDrafted,
         _ => shown,
     };
 
@@ -90,6 +110,7 @@ public class HiddenHeadgear : GameComponent
         Look(ref hidden, "pawns");
         Look(ref withHair, "withHair");
         Look(ref shown, "shown");
+        Look(ref hiddenUnlessDrafted, "hiddenUnlessDrafted");
     }
 
     private static void Look(ref HashSet<Pawn> pawns, string label)
