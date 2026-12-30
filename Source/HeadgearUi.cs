@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -12,6 +14,9 @@ public static class HeadgearUi
 
     private static readonly Color ButtonFill = new Color(0f, 0f, 0f, 0.55f);
     private static readonly Color ButtonBorder = new Color(1f, 1f, 1f, 0.25f);
+
+    // Combat Extended swaps the Gear tab for its own subclass, which doesn't call the base method.
+    public static readonly Type? CombatExtendedTab = AccessTools.TypeByName("CombatExtended.ITab_Inventory");
 
     // Session lifetime: hair styles are defs.
     private static readonly Dictionary<HairDef, Texture2D> HairIcons = new Dictionary<HairDef, Texture2D>();
@@ -27,6 +32,8 @@ public static class HeadgearUi
         drawnElsewhere = false;
         return drawn;
     }
+
+    public static bool IsGearTab(Type? type) => type != null && (type == typeof(ITab_Pawn_Gear) || type == CombatExtendedTab);
 
     public static void TabButton(Rect rect, Pawn pawn)
     {
@@ -84,7 +91,7 @@ public static class HeadgearUi
             return Options(pawn);
         }
 
-        return System.Array.Empty<FloatMenuOption>();
+        return Array.Empty<FloatMenuOption>();
     }
 
     public static Texture2D? ItemBadge(Pawn pawn, Thing thing)

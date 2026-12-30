@@ -33,7 +33,7 @@ public static class GearTitleBarButton
     // Runs for every themed tab; __1 is whether the settings gear is shown.
     private static void Postfix(Vector2 __0, bool __1)
     {
-        if (failed || (MainButtonDefOf.Inspect.TabWindow as MainTabWindow_Inspect)?.OpenTabType != typeof(ITab_Pawn_Gear)
+        if (failed || !HeadgearUi.IsGearTab((MainButtonDefOf.Inspect.TabWindow as MainTabWindow_Inspect)?.OpenTabType)
             || Find.Selector.SingleSelectedThing is not Pawn pawn || !HiddenHeadgear.CanToggle(pawn))
         {
             return;
