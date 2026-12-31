@@ -16,13 +16,10 @@ public static class Patch_ITab_Pawn_Gear_FillTab
     private const float Top = 5f;
     private const float CloseButtonWidth = 26f;
 
-    // Combat Extended swaps the Gear tab for its own subclass, which doesn't call the base method.
-    private static readonly Type? CombatExtendedTab = AccessTools.TypeByName("CombatExtended.ITab_Inventory");
-
     public static IEnumerable<MethodBase> TargetMethods()
     {
         yield return AccessTools.DeclaredMethod(typeof(ITab_Pawn_Gear), "FillTab");
-        if (CombatExtendedTab != null && AccessTools.DeclaredMethod(CombatExtendedTab, "FillTab") is { } fillTab)
+        if (HeadgearUi.CombatExtendedTab != null && AccessTools.DeclaredMethod(HeadgearUi.CombatExtendedTab, "FillTab") is { } fillTab)
         {
             yield return fillTab;
         }
@@ -31,8 +28,8 @@ public static class Patch_ITab_Pawn_Gear_FillTab
     public static void Postfix(ITab_Pawn_Gear __instance, Vector2 ___size)
     {
         Type type = __instance.GetType();
-        bool combatExtended = type == CombatExtendedTab;
-        if (HeadgearUi.TakeDrawnInDoll() || !combatExtended && type != typeof(ITab_Pawn_Gear)
+        bool combatExtended = type == HeadgearUi.CombatExtendedTab;
+        if (HeadgearUi.TakeDrawnElsewhere() || !HeadgearUi.IsGearTab(type)
             || Find.Selector.SingleSelectedThing is not Pawn pawn || !HiddenHeadgear.CanToggle(pawn))
         {
             return;

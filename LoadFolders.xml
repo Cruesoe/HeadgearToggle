@@ -3,5 +3,6 @@
   <v1.7>
     <li>/</li>
     <li>1.7</li>
+    <li IfModActive="LazyFridayStudio.UIRethemed.InspectorTabs">1.7/Mods/UIRethemedInspectorTabs</li>
   </v1.7>
 </loadFolders>

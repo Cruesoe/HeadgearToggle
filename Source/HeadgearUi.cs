@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -13,18 +15,25 @@ public static class HeadgearUi
     private static readonly Color ButtonFill = new Color(0f, 0f, 0f, 0.55f);
     private static readonly Color ButtonBorder = new Color(1f, 1f, 1f, 0.25f);
 
+    // Combat Extended swaps the Gear tab for its own subclass, which doesn't call the base method.
+    public static readonly Type? CombatExtendedTab = AccessTools.TypeByName("CombatExtended.ITab_Inventory");
+
     // Session lifetime: hair styles are defs.
     private static readonly Dictionary<HairDef, Texture2D> HairIcons = new Dictionary<HairDef, Texture2D>();
 
-    // Set when Vanilla UI+'s doll drew the portrait button, so the Gear tab's own button is left out of that event.
-    private static bool drawnInDoll;
+    // Set when Vanilla UI+'s doll or UI Rethemed's title bar drew the button, so the Gear tab's own button is left out of that event.
+    private static bool drawnElsewhere;
 
-    public static bool TakeDrawnInDoll()
+    public static void MarkDrawnElsewhere() => drawnElsewhere = true;
+
+    public static bool TakeDrawnElsewhere()
     {
-        bool drawn = drawnInDoll;
-        drawnInDoll = false;
+        bool drawn = drawnElsewhere;
+        drawnElsewhere = false;
         return drawn;
     }
+
+    public static bool IsGearTab(Type? type) => type != null && (type == typeof(ITab_Pawn_Gear) || type == CombatExtendedTab);
 
     public static void TabButton(Rect rect, Pawn pawn)
     {
@@ -38,13 +47,14 @@ public static class HeadgearUi
 
     public static void PortraitButton(Pawn pawn, Rect rect)
     {
-        drawnInDoll = true;
+        MarkDrawnElsewhere();
         if (!HiddenHeadgear.CanToggle(pawn))
         {
             return;
         }
 
         HeadgearMode mode = HiddenHeadgear.ModeOf(pawn);
+        HeadgearMode drawn = HiddenHeadgear.DrawnModeOf(pawn);
         Widgets.DrawBoxSolid(rect, ButtonFill);
         GUI.color = ButtonBorder;
         Widgets.DrawBox(rect);
@@ -53,14 +63,14 @@ public static class HeadgearUi
         Apparel? hat = WornHeadgear(pawn);
         if (hat != null)
         {
-            Widgets.ThingIcon(icon, hat, mode == HeadgearMode.Hidden ? 0.35f : 1f);
+            Widgets.ThingIcon(icon, hat, drawn == HeadgearMode.Hidden ? 0.35f : 1f);
         }
         else if (HairIcon(pawn) is { } hair)
         {
             GUI.DrawTexture(icon, hair);
         }
 
-        if (Badge(pawn, mode) is { } badge)
+        if (Badge(pawn, drawn) is { } badge)
         {
             GUI.DrawTexture(new Rect(rect.xMax - BadgeSize - 1f, rect.yMax - BadgeSize - 1f, BadgeSize, BadgeSize), badge);
         }
@@ -81,12 +91,12 @@ public static class HeadgearUi
             return Options(pawn);
         }
 
-        return System.Array.Empty<FloatMenuOption>();
+        return Array.Empty<FloatMenuOption>();
     }
 
     public static Texture2D? ItemBadge(Pawn pawn, Thing thing)
     {
-        return thing is Apparel apparel && IsWornHeadgear(pawn, apparel) ? Badge(pawn, HiddenHeadgear.ModeOf(pawn)) : null;
+        return thing is Apparel apparel && IsWornHeadgear(pawn, apparel) ? Badge(pawn, HiddenHeadgear.DrawnModeOf(pawn)) : null;
     }
 
     private static void OpenMenu(Pawn pawn) => Find.WindowStack.Add(new FloatMenu(Options(pawn)));
